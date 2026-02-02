@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base64 Encoder/Decoder - Encode & Decode Base64 Online</title>
+  <meta name="description" content="Free online Base64 encoder and decoder. Convert text to Base64 and decode Base64 to text instantly. Supports UTF-8.">
+  <meta name="keywords" content="base64 encoder, base64 decoder, encode base64, decode base64, base64 online, free tool">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8581458440606037" crossorigin="anonymous"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; min-height: 100vh; }
+    .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+    h1 { text-align: center; margin: 30px 0; font-size: 2.5rem; }
+    .subtitle { text-align: center; color: #888; margin-bottom: 30px; }
+    .converter { background: rgba(255,255,255,0.05); border-radius: 16px; padding: 30px; margin-bottom: 20px; }
+    .tabs { display: flex; margin-bottom: 20px; }
+    .tab { flex: 1; padding: 15px; text-align: center; cursor: pointer; background: rgba(255,255,255,0.05); border: none; color: #888; font-size: 1rem; transition: all 0.3s; }
+    .tab:first-child { border-radius: 8px 0 0 8px; }
+    .tab:last-child { border-radius: 0 8px 8px 0; }
+    .tab.active { background: #e94560; color: #fff; }
+    textarea { width: 100%; height: 200px; padding: 15px; border: none; border-radius: 12px; font-size: 1rem; font-family: 'SF Mono', Consolas, monospace; background: rgba(0,0,0,0.3); color: #fff; resize: vertical; margin-bottom: 15px; }
+    textarea:focus { outline: 2px solid #e94560; }
+    textarea::placeholder { color: #666; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    button { padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; transition: transform 0.2s; }
+    button:hover { transform: translateY(-2px); }
+    .primary { background: #e94560; color: #fff; }
+    .secondary { background: rgba(255,255,255,0.1); color: #fff; }
+    .output-label { font-size: 0.9rem; color: #888; margin-bottom: 8px; display: block; }
+    .ad-space { background: rgba(255,255,255,0.05); padding: 20px; text-align: center; margin: 20px 0; border-radius: 12px; }
+    footer { text-align: center; padding: 30px; color: #666; }
+    a { color: #e94560; }
+    .info { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px; margin-top: 20px; }
+    .info h3 { margin-bottom: 10px; }
+    .info p { color: #888; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔐 Base64 Encoder/Decoder</h1>
+    <p class="subtitle">Encode text to Base64 or decode Base64 to text</p>
+    
+    <div class="ad-space">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8581458440606037" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    
+    <div class="converter">
+      <div class="tabs">
+        <button class="tab active" onclick="setMode('encode')">Encode → Base64</button>
+        <button class="tab" onclick="setMode('decode')">Decode ← Base64</button>
+      </div>
+      
+      <label class="output-label" id="inputLabel">Text to encode:</label>
+      <textarea id="input" placeholder="Enter text here..."></textarea>
+      
+      <div class="btn-row">
+        <button class="primary" onclick="convert()">🔄 Convert</button>
+        <button class="secondary" onclick="copyOutput()">📋 Copy Result</button>
+        <button class="secondary" onclick="swap()">🔃 Swap</button>
+        <button class="secondary" onclick="clearAll()">🗑️ Clear</button>
+      </div>
+      
+      <label class="output-label" style="margin-top:20px;" id="outputLabel">Base64 output:</label>
+      <textarea id="output" placeholder="Result will appear here..." readonly></textarea>
+    </div>
+    
+    <div class="ad-space">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8581458440606037" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    
+    <div class="info">
+      <h3>What is Base64?</h3>
+      <p>Base64 is a binary-to-text encoding scheme that converts binary data into ASCII characters. It's commonly used to encode data for email attachments, embed images in HTML/CSS, and transmit data over text-based protocols.</p>
+    </div>
+    
+    <footer>
+      <p>Made with ❤️ | <a href="https://vvonha.github.io/crypto-funding-scanner/">More Free Tools</a></p>
+    </footer>
+  </div>
+  
+  <script>
+    let mode = 'encode';
+    const input = document.getElementById('input');
+    const output = document.getElementById('output');
+    
+    function setMode(m) {
+      mode = m;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      if (m === 'encode') {
+        document.getElementById('inputLabel').textContent = 'Text to encode:';
+        document.getElementById('outputLabel').textContent = 'Base64 output:';
+        input.placeholder = 'Enter text here...';
+      } else {
+        document.getElementById('inputLabel').textContent = 'Base64 to decode:';
+        document.getElementById('outputLabel').textContent = 'Decoded text:';
+        input.placeholder = 'Enter Base64 string here...';
+      }
+    }
+    
+    function convert() {
+      try {
+        if (mode === 'encode') {
+          output.value = btoa(unescape(encodeURIComponent(input.value)));
+        } else {
+          output.value = decodeURIComponent(escape(atob(input.value)));
+        }
+      } catch (e) {
+        output.value = 'Error: Invalid input - ' + e.message;
+      }
+    }
+    
+    function copyOutput() {
+      navigator.clipboard.writeText(output.value);
+      alert('Copied!');
+    }
+    
+    function swap() {
+      const temp = input.value;
+      input.value = output.value;
+      output.value = temp;
+    }
+    
+    function clearAll() {
+      input.value = '';
+      output.value = '';
+    }
+    
+    // Auto-convert on input
+    input.addEventListener('input', convert);
+  </script>
+</body>
+</html>
