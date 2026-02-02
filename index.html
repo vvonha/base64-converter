@@ -1,137 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Base64 Encoder/Decoder - Encode & Decode Base64 Online</title>
-  <meta name="description" content="Free online Base64 encoder and decoder. Convert text to Base64 and decode Base64 to text instantly. Supports UTF-8.">
-  <meta name="keywords" content="base64 encoder, base64 decoder, encode base64, decode base64, base64 online, free tool">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8581458440606037" crossorigin="anonymous"></script>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; min-height: 100vh; }
-    .container { max-width: 900px; margin: 0 auto; padding: 20px; }
-    h1 { text-align: center; margin: 30px 0; font-size: 2.5rem; }
-    .subtitle { text-align: center; color: #888; margin-bottom: 30px; }
-    .converter { background: rgba(255,255,255,0.05); border-radius: 16px; padding: 30px; margin-bottom: 20px; }
-    .tabs { display: flex; margin-bottom: 20px; }
-    .tab { flex: 1; padding: 15px; text-align: center; cursor: pointer; background: rgba(255,255,255,0.05); border: none; color: #888; font-size: 1rem; transition: all 0.3s; }
-    .tab:first-child { border-radius: 8px 0 0 8px; }
-    .tab:last-child { border-radius: 0 8px 8px 0; }
-    .tab.active { background: #e94560; color: #fff; }
-    textarea { width: 100%; height: 200px; padding: 15px; border: none; border-radius: 12px; font-size: 1rem; font-family: 'SF Mono', Consolas, monospace; background: rgba(0,0,0,0.3); color: #fff; resize: vertical; margin-bottom: 15px; }
-    textarea:focus { outline: 2px solid #e94560; }
-    textarea::placeholder { color: #666; }
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    button { padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; transition: transform 0.2s; }
-    button:hover { transform: translateY(-2px); }
-    .primary { background: #e94560; color: #fff; }
-    .secondary { background: rgba(255,255,255,0.1); color: #fff; }
-    .output-label { font-size: 0.9rem; color: #888; margin-bottom: 8px; display: block; }
-    .ad-space { background: rgba(255,255,255,0.05); padding: 20px; text-align: center; margin: 20px 0; border-radius: 12px; }
-    footer { text-align: center; padding: 30px; color: #666; }
-    a { color: #e94560; }
-    .info { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px; margin-top: 20px; }
-    .info h3 { margin-bottom: 10px; }
-    .info p { color: #888; line-height: 1.7; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base64 Encoder/Decoder - Convert Text & Files</title>
+    <meta name="description" content="Encode and decode Base64 online. Convert text or files to Base64 instantly. Free Base64 converter tool.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--primary:#f59e0b;--bg:#0a0a0f;--card:#111118;--text:#fff;--text-muted:#71717a;--border:rgba(255,255,255,0.06);--gradient:linear-gradient(135deg,#f59e0b 0%,#fbbf24 100%)}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+        .container{max-width:800px;margin:0 auto;padding:24px}
+        header{text-align:center;padding:50px 0 40px}
+        .logo{font-size:3rem;margin-bottom:16px}
+        h1{font-size:2.3rem;font-weight:800;margin-bottom:12px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .subtitle{color:var(--text-muted);font-size:1.1rem}
+        .card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:28px;margin-bottom:20px}
+        .mode-toggle{display:flex;gap:8px;padding:6px;background:rgba(255,255,255,0.03);border-radius:14px;margin-bottom:24px}
+        .mode-btn{flex:1;padding:14px;border:none;border-radius:10px;cursor:pointer;font-size:1rem;font-weight:600;background:transparent;color:var(--text-muted);transition:all 0.3s}
+        .mode-btn.active{background:var(--gradient);color:#0a0a0f;box-shadow:0 4px 15px rgba(245,158,11,0.3)}
+        .mode-btn:hover:not(.active){color:var(--text)}
+        label{display:block;margin-bottom:10px;color:var(--text-muted);font-weight:500;font-size:0.95rem}
+        textarea{width:100%;height:180px;padding:18px;border:1px solid var(--border);border-radius:14px;font-family:'JetBrains Mono',monospace;font-size:0.95rem;background:rgba(255,255,255,0.02);color:var(--text);resize:vertical;transition:all 0.3s}
+        textarea:focus{outline:none;border-color:var(--primary);background:rgba(245,158,11,0.05)}
+        .btn-row{display:flex;gap:12px;margin:20px 0;flex-wrap:wrap}
+        .btn{padding:14px 24px;border:none;border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:8px}
+        .btn-primary{background:var(--gradient);color:#0a0a0f;box-shadow:0 4px 15px rgba(245,158,11,0.3)}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,158,11,0.4)}
+        .btn-secondary{background:rgba(255,255,255,0.05);color:var(--text)}
+        .btn-secondary:hover{background:rgba(255,255,255,0.1)}
+        .file-drop{border:2px dashed var(--border);border-radius:14px;padding:40px;text-align:center;cursor:pointer;transition:all 0.3s;margin-bottom:20px}
+        .file-drop:hover,.file-drop.dragover{border-color:var(--primary);background:rgba(245,158,11,0.05)}
+        .file-drop input{display:none}
+        .file-drop p{color:var(--text-muted)}
+        .file-drop span{color:var(--primary);font-weight:600}
+        .stats{display:flex;gap:20px;margin-top:16px;padding:16px;background:rgba(255,255,255,0.02);border-radius:12px}
+        .stat{text-align:center}
+        .stat span{display:block;color:var(--text-muted);font-size:0.8rem}
+        .stat strong{color:var(--primary)}
+        footer{text-align:center;padding:40px 20px;color:var(--text-muted);font-size:0.9rem}
+        footer a{color:var(--primary);text-decoration:none}
+        @media(max-width:480px){h1{font-size:1.9rem}textarea{height:150px}}
+    </style>
 </head>
 <body>
-  <div class="container">
-    <h1>🔐 Base64 Encoder/Decoder</h1>
-    <p class="subtitle">Encode text to Base64 or decode Base64 to text</p>
-    
-    <div class="ad-space">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8581458440606037" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
-    
-    <div class="converter">
-      <div class="tabs">
-        <button class="tab active" onclick="setMode('encode')">Encode → Base64</button>
-        <button class="tab" onclick="setMode('decode')">Decode ← Base64</button>
-      </div>
-      
-      <label class="output-label" id="inputLabel">Text to encode:</label>
-      <textarea id="input" placeholder="Enter text here..."></textarea>
-      
-      <div class="btn-row">
-        <button class="primary" onclick="convert()">🔄 Convert</button>
-        <button class="secondary" onclick="copyOutput()">📋 Copy Result</button>
-        <button class="secondary" onclick="swap()">🔃 Swap</button>
-        <button class="secondary" onclick="clearAll()">🗑️ Clear</button>
-      </div>
-      
-      <label class="output-label" style="margin-top:20px;" id="outputLabel">Base64 output:</label>
-      <textarea id="output" placeholder="Result will appear here..." readonly></textarea>
-    </div>
-    
-    <div class="ad-space">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8581458440606037" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
-    
-    <div class="info">
-      <h3>What is Base64?</h3>
-      <p>Base64 is a binary-to-text encoding scheme that converts binary data into ASCII characters. It's commonly used to encode data for email attachments, embed images in HTML/CSS, and transmit data over text-based protocols.</p>
+    <div class="container">
+        <header>
+            <div class="logo">🔄</div>
+            <h1>Base64 Converter</h1>
+            <p class="subtitle">Encode and decode Base64 instantly</p>
+        </header>
+        
+        <div class="card">
+            <div class="mode-toggle">
+                <button class="mode-btn active" onclick="setMode('encode')">📤 Encode</button>
+                <button class="mode-btn" onclick="setMode('decode')">📥 Decode</button>
+            </div>
+            
+            <div id="encode-section">
+                <div class="file-drop" id="file-drop" onclick="document.getElementById('file-input').click()">
+                    <input type="file" id="file-input" onchange="handleFile(event)">
+                    <p>📁 Drop a file here or <span>click to upload</span></p>
+                    <p style="font-size:0.85rem;margin-top:8px">Or enter text below</p>
+                </div>
+                
+                <label>Input Text</label>
+                <textarea id="input" placeholder="Enter text to encode..."></textarea>
+            </div>
+            
+            <div id="decode-section" style="display:none">
+                <label>Base64 String</label>
+                <textarea id="base64-input" placeholder="Paste Base64 string to decode..."></textarea>
+            </div>
+            
+            <div class="btn-row">
+                <button class="btn btn-primary" onclick="convert()">⚡ Convert</button>
+                <button class="btn btn-secondary" onclick="copyOutput()">📋 Copy Output</button>
+                <button class="btn btn-secondary" onclick="clearAll()">🗑️ Clear</button>
+                <button class="btn btn-secondary" onclick="swapInputOutput()">🔄 Swap</button>
+            </div>
+            
+            <label>Output</label>
+            <textarea id="output" readonly placeholder="Result will appear here..."></textarea>
+            
+            <div class="stats">
+                <div class="stat"><span>Input Size</span><strong id="input-size">0 B</strong></div>
+                <div class="stat"><span>Output Size</span><strong id="output-size">0 B</strong></div>
+                <div class="stat"><span>Ratio</span><strong id="ratio">--</strong></div>
+            </div>
+        </div>
     </div>
     
     <footer>
-      <p>Made with ❤️ | <a href="https://vvonha.github.io/crypto-funding-scanner/">More Free Tools</a></p>
+        <p>© 2026 <a href="https://t.me/vvonha">@vvonha</a> · More tools at vvonha.github.io</p>
     </footer>
-  </div>
-  
-  <script>
-    let mode = 'encode';
-    const input = document.getElementById('input');
-    const output = document.getElementById('output');
     
-    function setMode(m) {
-      mode = m;
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      event.target.classList.add('active');
-      
-      if (m === 'encode') {
-        document.getElementById('inputLabel').textContent = 'Text to encode:';
-        document.getElementById('outputLabel').textContent = 'Base64 output:';
-        input.placeholder = 'Enter text here...';
-      } else {
-        document.getElementById('inputLabel').textContent = 'Base64 to decode:';
-        document.getElementById('outputLabel').textContent = 'Decoded text:';
-        input.placeholder = 'Enter Base64 string here...';
-      }
-    }
-    
-    function convert() {
-      try {
-        if (mode === 'encode') {
-          output.value = btoa(unescape(encodeURIComponent(input.value)));
-        } else {
-          output.value = decodeURIComponent(escape(atob(input.value)));
+    <script>
+        let mode = 'encode';
+        
+        function setMode(m) {
+            mode = m;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('encode-section').style.display = m === 'encode' ? 'block' : 'none';
+            document.getElementById('decode-section').style.display = m === 'decode' ? 'block' : 'none';
         }
-      } catch (e) {
-        output.value = 'Error: Invalid input - ' + e.message;
-      }
-    }
-    
-    function copyOutput() {
-      navigator.clipboard.writeText(output.value);
-      alert('Copied!');
-    }
-    
-    function swap() {
-      const temp = input.value;
-      input.value = output.value;
-      output.value = temp;
-    }
-    
-    function clearAll() {
-      input.value = '';
-      output.value = '';
-    }
-    
-    // Auto-convert on input
-    input.addEventListener('input', convert);
-  </script>
+        
+        function convert() {
+            let input, output;
+            if (mode === 'encode') {
+                input = document.getElementById('input').value;
+                try {
+                    output = btoa(unescape(encodeURIComponent(input)));
+                } catch(e) {
+                    output = 'Error: ' + e.message;
+                }
+            } else {
+                input = document.getElementById('base64-input').value.trim();
+                try {
+                    output = decodeURIComponent(escape(atob(input)));
+                } catch(e) {
+                    output = 'Error: Invalid Base64 string';
+                }
+            }
+            document.getElementById('output').value = output;
+            updateStats(input, output);
+        }
+        
+        function handleFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64 = e.target.result.split(',')[1];
+                document.getElementById('output').value = base64;
+                updateStats(file.name, base64);
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        function updateStats(input, output) {
+            const inSize = new Blob([input]).size;
+            const outSize = new Blob([output]).size;
+            document.getElementById('input-size').textContent = formatBytes(inSize);
+            document.getElementById('output-size').textContent = formatBytes(outSize);
+            document.getElementById('ratio').textContent = inSize ? (outSize / inSize * 100).toFixed(0) + '%' : '--';
+        }
+        
+        function formatBytes(b) {
+            if (b < 1024) return b + ' B';
+            if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+            return (b / 1048576).toFixed(1) + ' MB';
+        }
+        
+        function copyOutput() {
+            const output = document.getElementById('output');
+            output.select();
+            navigator.clipboard.writeText(output.value);
+        }
+        
+        function clearAll() {
+            document.getElementById('input').value = '';
+            document.getElementById('base64-input').value = '';
+            document.getElementById('output').value = '';
+        }
+        
+        function swapInputOutput() {
+            const output = document.getElementById('output').value;
+            if (mode === 'encode') {
+                document.getElementById('base64-input').value = output;
+                setMode('decode');
+                document.querySelectorAll('.mode-btn')[1].classList.add('active');
+                document.querySelectorAll('.mode-btn')[0].classList.remove('active');
+            } else {
+                document.getElementById('input').value = output;
+                setMode('encode');
+                document.querySelectorAll('.mode-btn')[0].classList.add('active');
+                document.querySelectorAll('.mode-btn')[1].classList.remove('active');
+            }
+        }
+        
+        // Drag and drop
+        const dropZone = document.getElementById('file-drop');
+        ['dragenter', 'dragover'].forEach(e => dropZone.addEventListener(e, () => dropZone.classList.add('dragover')));
+        ['dragleave', 'drop'].forEach(e => dropZone.addEventListener(e, () => dropZone.classList.remove('dragover')));
+        dropZone.addEventListener('drop', e => {
+            e.preventDefault();
+            const file = e.dataTransfer.files[0];
+            if (file) {
+                const input = document.getElementById('file-input');
+                const dt = new DataTransfer();
+                dt.items.add(file);
+                input.files = dt.files;
+                handleFile({target: input});
+            }
+        });
+        dropZone.addEventListener('dragover', e => e.preventDefault());
+    </script>
 </body>
 </html>
